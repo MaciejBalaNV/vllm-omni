@@ -53,6 +53,11 @@ the causal maskless attention, whose plan is unchanged; the paged ring and capti
 token for the rank's head group, so the frame unit is the same as on one GPU. Ulysses keeps a full
 weight copy per GPU and replaces TP's per-layer all-reduces with all-to-all collectives.
 
+Camera control encode, first-frame encode and output decode are sharded across
+TP x Ulysses ranks, with one local VAE per GPU. Uneven camera counts are supported;
+results are gathered in camera order on every rank. Packed gathering increases
+GPU memory use, especially for long, many-camera decodes.
+
 The supplied YAML leaves `devices` unset, so the stage inherits `CUDA_VISIBLE_DEVICES`.
 Pass `tensor_parallel_size` and `ulysses_degree` to `Omni` and expose at least TP x Ulysses GPUs.
 Smaller TP sizes increase memory required per GPU. Memory fit and GPU inference parity remain

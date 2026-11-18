@@ -453,6 +453,7 @@ def test_latents_are_opt_in_and_reach_offline_output(monkeypatch, joint: bool) -
         manifest=SimpleNamespace(frames_per_chunk=3, checkpoint_id="test"),
         _decode_latents=lambda value: torch.zeros(1, 3, value.shape[2], 2, 2),
     )
+    host._for_each_camera_vae = pipeline.Cosmos3NanoSimAutoPipeline._for_each_camera_vae.__get__(host)
     # Generic multiview processing returns video/LiDAR only; the Sim-Auto wrapper retains latents.
     monkeypatch.setattr(
         pipeline,
