@@ -1866,7 +1866,7 @@ def test_decode_path_video_frames_pyav_matches_imageio(tmp_path) -> None:
     source = tmp_path / "clip.mp4"
     rng = np.random.default_rng(0)
     iio.imwrite(source, rng.integers(0, 256, (12, 32, 48, 3), dtype=np.uint8), plugin="pyav", codec="libx264", fps=8)
-    reference = list(iio.imiter(source))
+    reference = list(iio.imiter(source, plugin="pyav"))
 
     first = decode_path_video_frames(source, max_frames=5, keep="first")
     last = decode_path_video_frames(source, max_frames=5, keep="last")
